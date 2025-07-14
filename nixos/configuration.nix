@@ -7,6 +7,7 @@
   config,
   pkgs,
   unstable,
+  lanzaboote,
   ...
 }: {
   # You can import other NixOS modules here
@@ -81,6 +82,8 @@
   networking.networkmanager.enable = true;
   # networking.nameservers = [ "192.168.2.55" ];
   hardware.bluetooth.enable = true;
+  hardware.opentabletdriver.enable = true;
+  hardware.opentabletdriver.daemon.enable = true;
 
   # Set your time zone.
   time.timeZone = "America/Toronto";
@@ -203,13 +206,23 @@
   # Bootloader.
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
-  boot.loader.grub = {
+  # boot.loader.grub = {
+  #   enable = true;
+  #   device = "nodev";
+  #   efiSupport = true;
+  #   useOSProber = true;
+  #   gfxmodeEfi = "auto";
+  # #  font = "/boot/grub/fonts/agave.pf2";
+  # };
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+
+  boot.bootspec.enable = true;
+
+  boot.lanzaboote = {
     enable = true;
-    device = "nodev";
-    efiSupport = true;
-    useOSProber = true;
-    gfxmodeEfi = "auto";
-  #  font = "/boot/grub/fonts/agave.pf2";
+    enrollKeys = true;
+    pkiBundle = "/var/lib/sbctl";
+    configurationLimit = 5; 
   };
   boot.kernelModules = ["coretemp" "nct6775" "v4l2loopback-dkms"];
   boot.blacklistedKernelModules = ["nouveau"];
@@ -324,7 +337,6 @@
     nodejs
     gparted
     grub2
-    firefox
     p7zip
     pciutils
     unzip
@@ -345,6 +357,7 @@
     cachix
     rclone
     jdk21_headless 
+    unstable.sbctl
   ];
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "23.05";

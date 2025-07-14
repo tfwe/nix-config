@@ -21,6 +21,7 @@
     # ./nvim.nix
     ./plasma.nix
     ./nvim.nix
+    ./monitors.nix
   ];
 
   # TODO: Set your username
@@ -28,6 +29,8 @@
     username = "carlo";
     homeDirectory = "/home/carlo";
     packages = with pkgs; [
+
+      devenv
       vlc
       zsh
       prismlauncher
@@ -46,7 +49,8 @@
       keepassxc
       obs-studio
       libreoffice
-      osu-lazer
+      inputs.nix-gaming.packages.${pkgs.system}.osu-lazer-bin
+      # osu-lazer-bin
       dolphin-emu
       inputs.yuzu.packages.${pkgs.system}.suyu
       jupyter
@@ -54,8 +58,9 @@
       easyeffects
       devenv
       kdePackages.plasma-pa
-      xwaylandvideobridge
-    ];
+      kdePackages.xwaylandvideobridge
+      firefox
+      ];
   };
 
   programs.home-manager.enable = true;

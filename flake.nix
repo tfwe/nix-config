@@ -13,6 +13,12 @@
     # Also see the 'unstable-packages' overlay at 'overlays/default.nix'.
     nixpkgs-unfree.url = "github:SomeoneSerge/nixpkgs-unfree";
     nixpkgs-unfree.inputs.nixpkgs.follows = "nixpkgs-unstable";
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v0.4.2";
+
+      # Optional but recommended to limit the size of your system closure.
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Home manager
     home-manager.url = "github:nix-community/home-manager/release-24.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -28,6 +34,7 @@
 
 
     yuzu.url = "git+https:///codeberg.org/K900/yuzu-flake";
+    nix-gaming.url = "github:fufexan/nix-gaming";
 
     # Shameless plug: looking for a way to nixify your themes and make
     # everything match nicely? Try nix-colors!
@@ -52,9 +59,11 @@
     nixpkgs,
     nixpkgs-unstable,
     nixpkgs-unfree,
+    lanzaboote,
     home-manager,
     plasma-manager,
     yuzu,
+    nix-gaming,
     ...
   } @ inputs: 
   let
@@ -87,6 +96,7 @@
         specialArgs = {inherit inputs outputs unstable;};
         modules = [
           # > Our main nixos configuration file <
+          lanzaboote.nixosModules.lanzaboote
           ./nixos/configuration.nix
           home-manager.nixosModules.home-manager
           {
@@ -96,7 +106,7 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
           }
-          ./nixos/rescue_boot.nix
+          # ./nixos/rescue_boot.nix
         ];
       };
     };
