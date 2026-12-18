@@ -107,7 +107,7 @@
   # Timezone & Locale
   # Preserved from nixos/configuration.nix; change to "America/Edmonton" if in Mountain Time.
   time.timeZone = "America/Toronto";
-  i18n.defaultLocale = "en_CA.utf8";
+  i18n.defaultLocale = "en_CA.UTF-8";
 
   # Fonts
   fonts.packages = with pkgs; [
