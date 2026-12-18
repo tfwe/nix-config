@@ -58,7 +58,6 @@
       easyeffects
       devenv
       kdePackages.plasma-pa
-      kdePackages.xwaylandvideobridge
       firefox
       ];
   };
@@ -66,9 +65,11 @@
   programs.home-manager.enable = true;
   programs.git = {
     enable = true;
-    userEmail = "carloflores953@gmail.com";
-    userName = "Carlo";
-    extraConfig = {
+    settings = {
+      user = {
+        email = "carloflores953@gmail.com";
+        name = "Carlo";
+      };
       core = {
         editor = "nvim";
       };

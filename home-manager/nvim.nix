@@ -7,7 +7,7 @@ let
     sha256 = "0mr3vfnl8h0214ml7l5hsaq2g9174r3ra0hzcvlqk9kg024siwbf"; # Replace with actual sha256
   }) {
     inherit (pkgs) system;
-    config = config.nixpkgs.config or {};
+    config = if (config.nixpkgs.config or null) == null then {} else config.nixpkgs.config;
   };
   nvchad-starter = pkgs.stdenv.mkDerivation {
     pname = "nvchad-starter";
@@ -27,12 +27,6 @@ let
   };
 in
 {
-  nixpkgs.config = {
-    # Add any nixpkgs configuration here if needed
-    # For example:
-    # allowUnfree = true;
-  };
-
   # Remove previous configuration before installing new config
   # home.activation = {
   #   removeExistingNvimConfig = lib.hm.dag.entryBefore ["checkLinkTargets"] ''
