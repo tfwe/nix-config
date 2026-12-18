@@ -71,7 +71,7 @@
 
   nix.settings = {
     # Enable flakes and new 'nix' command
-    experimental-features = "nix-command flakes";
+    experimental-features = [ "nix-command" "flakes" ];
     # Deduplicate and optimize nix store
     auto-optimise-store = true;
     trusted-users = [ "root" "carlo" ];
@@ -123,7 +123,6 @@
   
   # Enable wayland
   programs.xwayland.enable = true;
-  services.xserver.displayManager.gdm.wayland = true;
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # for electron apps like discord to work
   # services.xserver.displayManager.defaultSession = "plasmawayland";
   hardware.graphics.enable = true;
@@ -168,7 +167,7 @@
 
 
   fonts.packages = with pkgs; [
-    (nerdfonts.override { fonts = [ "Agave" ]; })
+    nerd-fonts.agave
     roboto
   ];
 
@@ -216,11 +215,8 @@
   # };
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
-  boot.bootspec.enable = true;
-
   boot.lanzaboote = {
     enable = true;
-    enrollKeys = true;
     pkiBundle = "/var/lib/sbctl";
     configurationLimit = 5; 
   };
@@ -257,7 +253,7 @@
   users.users.root = {
     shell = pkgs.fish;
   };
-  systemd.user.extraConfig = ''DefaultTimeoutStopSec=10s'';
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
   # This setups a SSH server. Very important if you're setting up a headless system.
   # Feel free to remove if you don't need it.
   services.openssh = {

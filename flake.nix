@@ -3,7 +3,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     # nixpkgs.url = "github:numtide/nixpkgs-unfree/nixos-23.11";
 
@@ -14,14 +14,21 @@
     nixpkgs-unfree.url = "github:SomeoneSerge/nixpkgs-unfree";
     nixpkgs-unfree.inputs.nixpkgs.follows = "nixpkgs-unstable";
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v0.4.2";
+      url = "github:nix-community/lanzaboote/v1.2.0";
 
       # Optional but recommended to limit the size of your system closure.
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Home manager
-    home-manager.url = "github:nix-community/home-manager/release-24.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     openconnect-sso.url = "github:moinakb001/openconnect-sso";
 
@@ -33,7 +40,7 @@
     plasma-manager.inputs.home-manager.follows = "home-manager";
 
 
-    yuzu.url = "git+https:///codeberg.org/K900/yuzu-flake";
+    yuzu.url = "git+https://codeberg.org/K900/yuzu-flake";
     nix-gaming.url = "github:fufexan/nix-gaming";
 
     # Shameless plug: looking for a way to nixify your themes and make
@@ -61,6 +68,8 @@
     nixpkgs-unfree,
     lanzaboote,
     home-manager,
+    nixos-hardware,
+    disko,
     plasma-manager,
     yuzu,
     nix-gaming,
@@ -75,7 +84,11 @@
   in {
     # Your custom packages
     # Accessible through 'nix build', 'nix shell', etc
-    packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+    packages = forAllSystems (sys:
+      (import ./pkgs nixpkgs.legacyPackages.${sys})
+      // {
+        xps-installer-iso = self.nixosConfigurations.xps-installer.config.system.build.isoImage;
+      });
     # Formatter for your nix files, available through 'nix fmt'
     # Other options beside 'alejandra' include 'nixpkgs-fmt'
     formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.alejandra);
@@ -107,6 +120,33 @@
             home-manager.useUserPackages = true;
           }
           # ./nixos/rescue_boot.nix
+        ];
+      };
+
+      xps = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {inherit inputs outputs;};
+        modules = [
+          nixos-hardware.nixosModules.dell-xps-15-7590-nvidia
+          disko.nixosModules.disko
+          ./hosts/xps/disko.nix
+          ./hosts/xps/default.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = {inherit inputs outputs;};
+            home-manager.users.carlo.imports = [./home-manager/xps.nix];
+            home-manager.sharedModules = [plasma-manager.homeManagerModules.plasma-manager];
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+          }
+        ];
+      };
+
+      xps-installer = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {inherit inputs outputs;};
+        modules = [
+          ./hosts/xps-installer/default.nix
         ];
       };
     };
