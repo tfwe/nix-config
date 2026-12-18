@@ -3,4 +3,5 @@
 pkgs: {
   # example = pkgs.callPackage ./example { };
   QuarksSplashDarker = pkgs.callPackage ./QuarksSplashDarker.nix { };
+  sweet-mars = pkgs.callPackage ./sweet-mars.nix { };
 }

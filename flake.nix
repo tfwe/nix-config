@@ -50,13 +50,13 @@
   nixConfig = {
     extra-substituters = [
       "http://livy.cachix.org"
-      "https://cuda-maintainers.cachix.org"
+      "https://cache.nixos-cuda.org"
       "https://nixpkgs-unfree.cachix.org"
       "https://numtide.cachix.org"
     ];
     extra-trusted-public-keys = [
       "livy.cachix.org-1:ZkR6C5WqcH0vb4Ju1h4lnrtUw8zS0dL+TijCritCrus="
-      "cuda-maintainers.cachix.org-1:0dq3bujKpuEPMCX6U4WylrUDZ9JyUG0VpVZa7CNfq5E="
+      "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       "nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs="
       "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
     ];

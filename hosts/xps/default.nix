@@ -88,8 +88,36 @@
   # Laptop UX, Networking & Audio
   networking.hostName = "xps";
   networking.networkmanager.enable = true;
-  networking.firewall.enable = true;
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ "tailscale0" ];
+    allowedTCPPorts = [ 22 ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+    checkReversePath = "loose";
+  };
   hardware.bluetooth.enable = true;
+
+  services.tailscale.enable = true;
+
+  services.openssh = {
+    enable = true;
+    settings = {
+      PermitRootLogin = "no";
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+    };
+  };
+  programs.ssh.startAgent = true;
+
+  programs.fuse.userAllowOther = true;
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
+    gamescopeSession.enable = true;
+  };
+  programs.gamemode.enable = true;
 
   services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
@@ -105,8 +133,7 @@
   };
 
   # Timezone & Locale
-  # Preserved from nixos/configuration.nix; change to "America/Edmonton" if in Mountain Time.
-  time.timeZone = "America/Toronto";
+  time.timeZone = "America/Edmonton";
   i18n.defaultLocale = "en_CA.UTF-8";
 
   # Fonts
@@ -132,6 +159,15 @@
     isNormalUser = true;
     shell = pkgs.fish;
     extraGroups = [ "networkmanager" "wheel" "video" ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHNx18NSj3eSyULkt6szSC8a7Binsdon+SbCf9rOZRc2 carlo@pc"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ4Ogz7/iVKUtkXBEdxzdBdz/hyHx2ERoVY8f2aTllf8 carlo@wsl"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGnCdtB7yCC9iY8ZdYG6O7AhBa7pxKQ3pRmxsdUfrUh5 carlo@raspberry-pi"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJM5Yvw+yuQjyZyyRmF/hHuTb40XiVoWXVhtup3h9KVV carlo@pi"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOl/pQlRGwrYDGFUZ4iNf5/o6aezLjrahdkG+jWtIdYp hermes-pi-to-wsl"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICcHM3MP5d+Exp4UkUFgb9GmS2SSjyoT/cudskDjkPUe nixpi"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINr5QrsZZfDFjJaqhpnRapaXp+2NYLiB9MEMp2d4W3QW pixel8"
+    ];
   };
 
   environment.systemPackages = with pkgs; [
